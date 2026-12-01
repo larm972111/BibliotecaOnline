@@ -19,7 +19,14 @@ else
     <ul>
         @foreach (var book in Model)
         {
-            <li>@book.Id - <strong>@book.Title</strong> - @book.Author - @book.ReleaseYear - @book.Genre - @book.Isbn - @book.CoverUrl</li>
+            <li>
+                @book.Id -
+                <a asp-controller="Books" asp-action="Details" asp-route-id="@book.Id">
+                <strong>@book.Title</strong> 
+                </a>
+                - @book.Author - @book.ReleaseYear - @book.Genre - @book.Isbn - @book.CoverUrl
+            </li>
+        
         }
     </ul>
 }

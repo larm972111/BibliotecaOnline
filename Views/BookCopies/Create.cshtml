@@ -1,0 +1,21 @@
+@model BibliotecaOnline.Models.BookCopy
+
+@{
+    ViewData["Title"] = "Aggiungi Copia";
+}
+
+<h2>Aggiungi Copia — @ViewBag.BookTitle</h2>
+
+<form asp-action="Create" method="post">
+    <input type="hidden" asp-for="BookId" />
+
+    <div class="form-group">
+        <label asp-for="InventoryNumber">Numero Inventariale</label>
+        <input asp-for="InventoryNumber" class="form-control" />
+        <span asp-validation-for="InventoryNumber" class="text-danger"></span>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Salva Copia</button>
+    <a asp-controller="Books" asp-action="Details" asp-route-id="@Model.BookId" class="btn btn-secondary">Annulla</a>
+</form>

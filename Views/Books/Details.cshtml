@@ -1,0 +1,25 @@
+@{
+    List<BookCopy> copies = ViewBag.Copies as List<BibliotecaOnline.Models.BookCopy> ?? new List<BookCopy>();
+}
+
+<h3>Copie fisiche - @Model.Title</h3>
+
+<p>
+    <a asp-controller="BookCopies" asp-action="Create" asp-route-bookId="@Model.Id" class="btn btn-primary">
+    Aggiungi copia
+    </a>
+</p>
+
+@if (!copies.Any())
+{
+    <p>Nessuna copia registrata per questo libro.</p>
+}
+else
+{
+    <ul>
+        @foreach (BookCopy copy in copies)
+        {
+            <li>@copy.InventoryNumber</li>
+        }
+    </ul>
+}

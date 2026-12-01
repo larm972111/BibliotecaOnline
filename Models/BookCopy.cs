@@ -10,11 +10,10 @@ public class BookCopy
 
     public int BookId { get; set; }
     
-    public Book Book { get; set; } = null!;
+    public Book? Book { get; set; } 
 
     [Required(ErrorMessage = "Il numero inventariale è obbligatorio")]
     [RegularExpression(@"^B\d{2}-\d{3}$", ErrorMessage = "Formato previsto (es. B01-012).")]
-
-    public required string InventoryNumber { get; set; }
+    public string InventoryNumber { get; set; } = string.Empty;
 
 }
